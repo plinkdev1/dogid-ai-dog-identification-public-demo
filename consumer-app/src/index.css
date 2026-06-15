@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+/*
+ * DogID design tokens — ported from the original prototype.
+ * Primary "health green" + neutral surfaces, 1rem radius language,
+ * Apple-HIG-inspired spacing and motion.
+ */
+@theme {
+  --font-sans: "Inter", "SF Pro Display", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+
+  --color-background: oklch(1 0 0);
+  --color-foreground: oklch(0.15 0 0);
+
+  --color-card: oklch(0.98 0 0);
+  --color-card-foreground: oklch(0.15 0 0);
+
+  --color-primary: oklch(0.627 0.194 149.214);
+  --color-primary-strong: oklch(0.55 0.18 149.214);
+  --color-primary-soft: oklch(0.962 0.035 152);
+  --color-primary-foreground: oklch(1 0 0);
+
+  --color-muted: oklch(0.96 0 0);
+  --color-muted-foreground: oklch(0.45 0 0);
+
+  --color-border: oklch(0.9 0 0);
+  --color-input: oklch(0.9 0 0);
+  --color-ring: var(--color-primary);
+
+  --color-destructive: oklch(0.577 0.245 27.325);
+  --color-destructive-soft: oklch(0.96 0.025 27);
+  --color-destructive-foreground: oklch(1 0 0);
+
+  --color-amber: oklch(0.795 0.162 86.047);
+  --color-amber-soft: oklch(0.97 0.045 95);
+
+  --color-sky-soft: oklch(0.955 0.03 235);
+  --color-violet-soft: oklch(0.955 0.035 300);
+
+  --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.05), 0 8px 24px -12px rgb(0 0 0 / 0.12);
+  /* Brand-derived effects — follow --color-primary (branding.config.mjs). */
+  --shadow-float: 0 12px 32px -8px color-mix(in oklab, var(--color-primary) 45%, transparent);
+
+  --animate-pulse-ring: pulse-ring 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+
+  @keyframes pulse-ring {
+    0% {
+      box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-primary) 35%, transparent);
+    }
+    70% {
+      box-shadow: 0 0 0 18px color-mix(in oklab, var(--color-primary) 0%, transparent);
+    }
+    100% {
+      box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-primary) 0%, transparent);
+    }
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+    outline-color: --alpha(var(--color-ring) / 50%);
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    background-color: oklch(0.93 0.004 150);
+    color: var(--color-foreground);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+}
+
+@utility glass {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+@utility safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility press {
+  transition:
+    transform 0.15s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.15s;
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+@utility glow-primary {
+  box-shadow: 0 0 24px 4px color-mix(in oklab, var(--color-primary) 80%, transparent);
+}

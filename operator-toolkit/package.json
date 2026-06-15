@@ -1,0 +1,41 @@
+{
+  "name": "dogid-operator-toolkit",
+  "private": true,
+  "version": "1.2.1",
+  "type": "module",
+  "description": "DogID Operator Toolkit — B2B client toolbox: revenue estimator on the real business model, breeds/listings CSV converter for the admin importer, and a branded operator-handbook generator. Fully client-side.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "typecheck": "tsc -b",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.545.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "tailwind-merge": "^3.3.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@tailwindcss/vite": "^4.1.16",
+    "@types/node": "^22.19.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "eslint": "^10.5.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.3",
+    "globals": "^17.6.0",
+    "prettier": "^3.8.4",
+    "tailwindcss": "^4.1.16",
+    "typescript": "~5.9.0",
+    "typescript-eslint": "^8.61.0",
+    "vite": "^7.1.0"
+  }
+}

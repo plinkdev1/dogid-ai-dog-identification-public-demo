@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="apple-touch-icon" href="/icon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#16a34a" />
+
+    <!-- ★ Set this to YOUR deployed domain (used for canonical + share URLs). -->
+    <link rel="canonical" href="https://dogid.example.com/" />
+    <meta name="robots" content="index, follow" />
+
+    <title>DogID — Point. Scan. Know.</title>
+    <meta
+      name="description"
+      content="AI dog scanner & care companion — know any dog's breed, traits and care needs in seconds, plus a full pet-services marketplace."
+    />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="DogID" />
+    <meta property="og:url" content="https://dogid.example.com/" />
+    <meta property="og:title" content="DogID — Point. Scan. Know." />
+    <meta
+      property="og:description"
+      content="AI dog scanner & care companion — breed ID, health screening, vet chat, marketplace, championships."
+    />
+    <meta property="og:image" content="/screens/07-scan-result.png" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="DogID — Point. Scan. Know." />
+    <meta
+      name="twitter:description"
+      content="AI dog scanner & care companion — breed ID, health screening, vet chat, marketplace, championships."
+    />
+    <meta name="twitter:image" content="/screens/07-scan-result.png" />
+
+    <!-- Structured data → richer search results. Edit URL/price to match your deployment. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "DogID",
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "iOS, Android, Web",
+        "description": "AI dog scanner & care companion — know any dog's breed, traits and care needs in seconds, plus a full pet-services marketplace.",
+        "offers": [
+          { "@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD" },
+          { "@type": "Offer", "name": "Premium", "price": "4.99", "priceCurrency": "USD" }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

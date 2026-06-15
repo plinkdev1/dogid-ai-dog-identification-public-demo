@@ -1,0 +1,5 @@
+# DogID website — allow all crawlers. Point Sitemap at YOUR deployed domain.
+User-agent: *
+Allow: /
+
+Sitemap: https://dogid.example.com/sitemap.xml

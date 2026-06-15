@@ -1,0 +1,19 @@
+# Dependencies & build output
+node_modules/
+dist/
+
+# Environment — NEVER commit deployment URLs/keys.
+# .env.example is the only env file that ships.
+.env
+.env.*
+!.env.example
+
+# Logs & local state
+*.log
+.DS_Store
+.vite/
+
+# Editors
+.idea/
+.vscode/*
+!.vscode/extensions.json

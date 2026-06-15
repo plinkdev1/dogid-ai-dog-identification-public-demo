@@ -1,0 +1,17 @@
+{
+  "name": "DogID — Your AI dog scanner & care companion",
+  "short_name": "DogID",
+  "description": "Point your camera at any dog and instantly learn its breed, traits and care needs. Collect breeds, track your dogs' health and chat with an AI vet assistant.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#16a34a",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

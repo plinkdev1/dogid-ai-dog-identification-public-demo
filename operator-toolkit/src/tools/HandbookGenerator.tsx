@@ -1,0 +1,249 @@
+import { Download, Printer } from "lucide-react";
+import { useMemo, useState } from "react";
+import { BRANDING } from "../../branding.config";
+import { Button, Card, Field, Input, Select } from "@/components/ui";
+
+/**
+ * OPERATOR HANDBOOK GENERATOR — produces the client's branded operations
+ * handbook from the ecosystem's real runbooks (daily moderation, provider
+ * vetting, monthly settlement, support SLAs, championship rituals).
+ * Template-first and deterministic: every line reflects how the system
+ * actually works. Exports Markdown or a print-ready page (→ save as PDF).
+ */
+
+type Form = {
+  brand: string;
+  company: string;
+  supportEmail: string;
+  appUrl: string;
+  adminUrl: string;
+  proUrl: string;
+  quotaMode: "daily" | "lifetime";
+  gateway: "Lemon Squeezy" | "Stripe" | "PayPal";
+  championship: "community" | "jury";
+  supportSlaHours: number;
+};
+
+const DEFAULTS: Form = {
+  brand: BRANDING.ecosystemName,
+  company: "Your Company Lda.",
+  supportEmail: "support@example.com",
+  appUrl: "https://app.example.com",
+  adminUrl: "https://admin.example.com",
+  proUrl: "https://pro.example.com",
+  quotaMode: "daily",
+  gateway: "Lemon Squeezy",
+  championship: "community",
+  supportSlaHours: 24,
+};
+
+function buildHandbook(f: Form): string {
+  const today = new Date().toISOString().slice(0, 10);
+  return `# ${f.brand} — Operator Handbook
+
+*${f.company} · generated ${today} · for the team running the ${f.brand} ecosystem*
+
+## 1. The system you operate
+
+- **Consumer app** — ${f.appUrl} (AI scanner, kennel, vet chat, marketplace, championship)
+- **Merchant app (${f.brand} Pro)** — ${f.proUrl} (vetted businesses: listings, bookings, chat)
+- **Admin console** — ${f.adminUrl} (your cockpit: everything below happens here)
+- One realtime backend: changes you make in admin are live in both apps the same second.
+
+## 2. Roles & access
+
+Grant staff in **Admin → Team & Roles** (5 roles × 12 permissions; every action is audited).
+Rule of thumb: support agents → *support*; content editors → *editor*; analysts → *analyst*;
+keep *owner* to 1–2 people. Never share accounts.
+
+## 3. Daily runbook (≈15 min)
+
+1. **Inbox** — answer user & merchant tickets (SLA: ${f.supportSlaHours}h, priority-flagged
+   tickets first). Escalate disputes to the Disputes console.
+2. **Providers** — review new applications: check documents, approve with the right
+   business types, or reject with a clear note (applicant sees it).
+3. **Moderation** — work the championship approval queue: the AI authenticity badge
+   (likely AI / uncertain / authentic) tells you where to look first; approve or reject.
+4. **Disputes** — read the full case (booking + chat transcript), resolve for one side
+   with a written note both parties see.
+
+## 4. Weekly runbook
+
+- Review **Overview** KPIs (users, scans, premium conversion, votes).
+- Check **Monetization** billing records & gateway status (${f.gateway} is your active gateway).
+- Curate the **featured-partner carousel** and ad slots (max 5 per placement, server-enforced).
+- Skim the **Audit Log** for anything unexpected.
+
+## 5. Monthly rituals
+
+- **1st** — set the championship prize (Moderation → Prizes)${f.championship === "jury" ? "; add this month's ambassadors (public jury panel) and, after month end, declare the winner from the finalists" : " (top votes wins automatically)"}.
+- **Settlement day** — Finance → settlement report: completed bookings × plan commission
+  (Pro quest rebates applied automatically). Invoice commissions through ${f.gateway} or your AR.
+- Reconcile subscriptions in Monetization; chase failed payments (past_due).
+
+## 6. The business model you control (Admin → Settings — no deploys)
+
+- Free-tier AI quotas: **${f.quotaMode} mode** ${f.quotaMode === "daily" ? "(N scans/chat per day)" : "(N scans/chat per account, EVER — lowest AI cost)"}.
+- Commission rates (free vs Pro providers), Pro price label.
+- Championship rules: entries per user, approval queue, AI screening, ${f.championship} voting.
+- Payment credentials (${f.gateway} active; others non-binding).
+
+## 7. Support playbook
+
+- Reply from **Admin → Inbox** (users and merchants in one queue, needs-reply-first).
+- Public contact: ${f.supportEmail}. Target first response: ${f.supportSlaHours}h.
+- Refunds/chargebacks: handled in your payment provider's dashboard; record the outcome
+  in the ticket. Account actions (ban/unban) cascade product-wide instantly.
+
+## 8. Safety & compliance
+
+- Terms/Privacy live in the consumer app; bump TERMS_VERSION on material changes
+  (users re-consent automatically). Export consent records: Admin → Compliance.
+- GDPR delete: Admin → Users → delete (full cascade). Audit log is append-only.
+
+## 9. When something looks broken
+
+1. Check the system-status page in each app's More/Profile section.
+2. Re-run the user-app smoke test (\`npm run smoke\`) against production.
+3. Roll back = redeploy the previous app build; data is never in the builds.
+4. Escalation contact: ${f.supportEmail}.
+
+---
+*Generated by the ${BRANDING.appName}. Deep docs live in each repo (\`docs/\`).*
+`;
+}
+
+export function HandbookGenerator() {
+  const [form, setForm] = useState<Form>(DEFAULTS);
+  const markdown = useMemo(() => buildHandbook(form), [form]);
+
+  const downloadMd = () => {
+    const blob = new Blob([markdown], { type: "text/markdown" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `${form.brand.toLowerCase().replace(/\s+/g, "-")}-operator-handbook.md`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  };
+
+  const printIt = () => {
+    const win = window.open("", "_blank");
+    if (!win) return;
+    const html = markdown
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/^### (.*)$/gm, "<h3>$1</h3>")
+      .replace(/^## (.*)$/gm, "<h2>$1</h2>")
+      .replace(/^# (.*)$/gm, "<h1>$1</h1>")
+      .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+      .replace(/\*(.+?)\*/g, "<i>$1</i>")
+      .replace(/^- (.*)$/gm, "<li>$1</li>")
+      .replace(/^\d+\. (.*)$/gm, "<li>$1</li>")
+      .replace(/^---$/gm, "<hr/>")
+      .replace(/\n{2,}/g, "</p><p>");
+    win.document.write(
+      `<html><head><title>${form.brand} Operator Handbook</title><style>
+        body{font-family:ui-sans-serif,system-ui;max-width:760px;margin:2rem auto;line-height:1.6;color:#1a2433;padding:0 1rem}
+        h1{border-bottom:3px solid #16a34a;padding-bottom:.4rem} h2{margin-top:1.6em;color:#14532d}
+        li{margin:.25rem 0} hr{margin:2rem 0;border:none;border-top:1px solid #ddd}
+      </style></head><body><p>${html}</p><script>window.print()</script></body></html>`,
+    );
+    win.document.close();
+  };
+
+  const set = (patch: Partial<Form>) => setForm({ ...form, ...patch });
+
+  return (
+    <div className="grid gap-4 lg:grid-cols-[380px_1fr]">
+      <Card>
+        <div className="border-b border-border px-5 py-3.5">
+          <h2 className="font-bold">Your details</h2>
+        </div>
+        <div className="space-y-3 px-5 py-4">
+          <div className="grid grid-cols-2 gap-3">
+            <Field label="Brand name">
+              <Input value={form.brand} onChange={(e) => set({ brand: e.target.value })} />
+            </Field>
+            <Field label="Company">
+              <Input value={form.company} onChange={(e) => set({ company: e.target.value })} />
+            </Field>
+          </div>
+          <Field label="Support email">
+            <Input
+              value={form.supportEmail}
+              onChange={(e) => set({ supportEmail: e.target.value })}
+            />
+          </Field>
+          <Field label="Consumer app URL">
+            <Input value={form.appUrl} onChange={(e) => set({ appUrl: e.target.value })} />
+          </Field>
+          <div className="grid grid-cols-2 gap-3">
+            <Field label="Admin URL">
+              <Input value={form.adminUrl} onChange={(e) => set({ adminUrl: e.target.value })} />
+            </Field>
+            <Field label="Pro URL">
+              <Input value={form.proUrl} onChange={(e) => set({ proUrl: e.target.value })} />
+            </Field>
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            <Field label="AI quota mode">
+              <Select
+                value={form.quotaMode}
+                onChange={(e) => set({ quotaMode: e.target.value as Form["quotaMode"] })}
+              >
+                <option value="daily">daily</option>
+                <option value="lifetime">lifetime</option>
+              </Select>
+            </Field>
+            <Field label="Active gateway">
+              <Select
+                value={form.gateway}
+                onChange={(e) => set({ gateway: e.target.value as Form["gateway"] })}
+              >
+                <option>Lemon Squeezy</option>
+                <option>Stripe</option>
+                <option>PayPal</option>
+              </Select>
+            </Field>
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            <Field label="Championship mode">
+              <Select
+                value={form.championship}
+                onChange={(e) => set({ championship: e.target.value as Form["championship"] })}
+              >
+                <option value="community">community votes</option>
+                <option value="jury">jury finals</option>
+              </Select>
+            </Field>
+            <Field label="Support SLA (hours)">
+              <Input
+                type="number"
+                min="1"
+                value={form.supportSlaHours}
+                onChange={(e) => set({ supportSlaHours: Number(e.target.value) || 24 })}
+              />
+            </Field>
+          </div>
+          <div className="flex gap-2 pt-1">
+            <Button className="flex-1" onClick={downloadMd}>
+              <Download className="h-4 w-4" /> Markdown
+            </Button>
+            <Button variant="outline" className="flex-1" onClick={printIt}>
+              <Printer className="h-4 w-4" /> Print / PDF
+            </Button>
+          </div>
+        </div>
+      </Card>
+
+      <Card>
+        <div className="border-b border-border px-5 py-3.5">
+          <h2 className="font-bold">Live preview</h2>
+        </div>
+        <pre className="max-h-[70vh] overflow-y-auto whitespace-pre-wrap p-5 text-[12px] leading-relaxed">
+          {markdown}
+        </pre>
+      </Card>
+    </div>
+  );
+}

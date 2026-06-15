@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-ssr/
+client-package/
+
+# Local env overrides (the committed .env holds only a dummy demo URL —
+# there are NO secrets in this public, backend-free demo).
+.env.local
+.env.*.local
+
+# Editor/OS noise
+.DS_Store
+*.local
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Logs
+npm-debug.log*
+*.log
+
+# Playwright E2E artifacts
+test-results/
+playwright-report/
+
+# Deployment backups — contain personal data, never commit
+backups/

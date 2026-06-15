@@ -1,0 +1,19 @@
+# Dependencies & build output (each app also has its own .gitignore)
+node_modules/
+dist/
+dist-ssr/
+
+# Local env overrides (committed .env files hold only dummy demo values)
+.env.local
+.env.*.local
+
+# Editor / OS noise
+.DS_Store
+*.local
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Logs
+npm-debug.log*
+*.log

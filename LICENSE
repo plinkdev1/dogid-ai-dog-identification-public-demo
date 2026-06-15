@@ -1,0 +1,33 @@
+DogID Public Demo — Evaluation & Demonstration License
+Copyright (c) 2026. All rights reserved.
+
+This repository contains a FRONTEND-ONLY demonstration build of the DogID
+applications (the "Demo"). It is published for evaluation, demonstration and
+marketing purposes. It runs on bundled sample data and deliberately does NOT
+include the production server software, the live application logic, or any of
+the proprietary systems that power the real product (collectively, the
+"Production System").
+
+YOU MAY:
+  1. View, clone and fork this repository.
+  2. Run the Demo locally or host it for non-commercial evaluation and
+     demonstration.
+  3. Reference it when evaluating whether to license the Production System.
+
+YOU MAY NOT, without a separate written license agreement with the copyright
+holder:
+  1. Use the Demo, or any part of it, to operate a commercial or production
+     service, or to provide services to third parties.
+  2. Represent the Demo as a complete or production-ready product.
+  3. Use the Demo to build, train or assist a product that competes with DogID.
+  4. Remove or alter these notices.
+
+THE PRODUCTION SYSTEM IS PROPRIETARY, IS LICENSED — NOT SOLD — AND IS NOT
+GRANTED BY THIS LICENSE. Licensing it provides the complete product under your
+own brand. Contact the copyright holder.
+
+THE DEMO IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE COPYRIGHT HOLDER
+BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE DEMO OR ITS USE.
